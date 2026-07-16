@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Payment";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment</title>
+    <link rel="stylesheet" href="~/css/Order.css" />
+</head>
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+        🛒 ShopNow — Payment
+    </div>
+
+    <div class="main-layout">
+
+        <!-- ===== LEFT SIDE ===== -->
+        <div class="left-side">
+            <div class="white-box">
+
+                <div class="section-title">💳 Payment Mode Chunein</div>
+
+                <form asp-controller="Order" asp-action="AddUpdatePayment" method="post">
+
+                    <!-- ✅ Hidden Fields -->
+                    <input type="hidden" name="Id" value="0" />
+                    <input type="hidden" name="IsActive" value="true" />
+
+                    <!-- ✅ Logged in user ka ID -->
+                    <input type="hidden" name="Usermaster_Id"
+                           value="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" />
+
+                    <!-- ✅ Dynamic values -->
+                    <input type="hidden" name="products_id" value="@ViewBag.ProductId" />
+                    <input type="hidden" name="TotalPayment" value="@ViewBag.TotalPayment" />
+                    <input type="hidden" name="ProductName" value="@ViewBag.ProductName" />
+                    <input type="hidden" name="Address" value="@ViewBag.Address" />
+
+                    <!-- ✅ Jo payment mode select ho wo jayega -->
+                    <input type="hidden" name="PaymentMode" id="selectedPaymentMode" value="COD" />
+
+                    <!-- COD -->
+                    <label class="pay-option selected" id="lbl-cod">
+                        <input type="radio" name="Method"
+                               value="COD" checked
+                               onchange="switchMode('cod')" />
+                        <div class="pay-icon cod">💵</div>
+                        <div>
+                            <div class="pay-label">Cash on Delivery</div>
+                            <div class="pay-desc">Delivery par cash dein</div>
+                        </div>
+                    </label>
+
+                    <!-- UPI -->
+                    <label class="pay-option" id="lbl-upi">
+                        <input type="radio" name="Method"
+                               value="UPI"
+                               onchange="switchMode('upi')" />
+                        <div class="pay-icon upi">📱</div>
+                        <div style="width:100%">
+                            <div class="pay-label">UPI</div>
+                            <div class="pay-desc">GPay, PhonePe, Paytm</div>
+                            <div class="sub-field" id="upi-field">
+                                <input type="text" placeholder="UPI ID likhein — yourname@upi" />
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- CARD -->
+                    <label class="pay-option" id="lbl-card">
+                        <input type="radio" name="Method"
+                               value="CARD"
+                               onchange="switchMode('card')" />
+                        <div class="pay-icon card">💳</div>
+                        <div style="width:100%">
+                            <div class="pay-label">Credit / Debit Card</div>
+                            <div class="pay-desc">Visa, Mastercard, RuPay</div>
+                            <div class="sub-field" id="card-field">
+                                <input type="text" placeholder="Card Number" maxlength="19" />
+                                <div class="card-row">
+                                    <input type="text" placeholder="MM / YY" maxlength="7" />
+                                    <input type="password" placeholder="CVV" maxlength="3" />
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+
+                    <button type="submit" class="btn-main">
+                        ✅ ORDER PLACE KAREIN
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- ===== RIGHT SIDE ===== -->
+        <div class="right-side">
+            <div class="white-box">
+                <div class="section-title">🧾 Order Summary</div>
+
+                <!-- ✅ Dynamic -->
+                <div class="summary-item">
+                    <span>@ViewBag.ProductName</span>
+                    <span>₹@ViewBag.TotalPayment</span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery</span>
+                    <span style="color:green">FREE</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Amount</span>
+                    <span>₹@ViewBag.TotalPayment</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+            function switchMode(mode) {
+                document.querySelectorAll('.pay-option')
+                        .forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('.sub-field')
+                        .forEach(el => el.classList.remove('show'));
+                document.getElementById('lbl-' + mode)
+                        .classList.add('selected');
+
+                // ✅ Selected mode hidden field mein save karo
+                const modeMap = { cod: 'COD', upi: 'UPI', card: 'CARD' };
+                document.getElementById('selectedPaymentMode').value = modeMap[mode];
+
+                if (mode === 'upi')
+                    document.getElementById('upi-field').classList.add('show');
+                if (mode === 'card')
+                    document.getElementById('card-field').classList.add('show');
+            }
+    </script>
+
+</body>
+</html>

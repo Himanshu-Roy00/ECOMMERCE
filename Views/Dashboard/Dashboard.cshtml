@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- ✅ Row 1 - Total Sales -->
+<div class="row mb-6">
+    <div class="col-xl-12">
+        <div class="card card-custom bg-radial-gradient-success gutter-b">
+            <div class="card-header border-0 py-5">
+                <h3 class="card-title font-weight-bolder text-white">
+                    📊 Sales Progress
+                </h3>
+            </div>
+            <div class="card-body bg-white card-rounded">
+                <div class="row">
+                    <div class="col-md-4 text-center py-5 border-right">
+                        <div class="text-muted font-weight-bold font-size-lg">Total Orders</div>
+                        <div class="font-size-h1 font-weight-bolder text-success">@ViewBag.TotalOrders</div>
+                    </div>
+                    <div class="col-md-4 text-center py-5 border-right">
+                        <div class="text-muted font-weight-bold font-size-lg">Total Sales</div>
+                        <div class="font-size-h1 font-weight-bolder text-primary">₹@ViewBag.TotalSales</div>
+                    </div>
+                    <div class="col-md-4 text-center py-5">
+                        <div class="text-muted font-weight-bold font-size-lg">Average Sale</div>
+                        <div class="font-size-h1 font-weight-bolder text-warning">
+                            ₹@(ViewBag.TotalOrders > 0 ? Math.Round((decimal)ViewBag.TotalSales / (int)ViewBag.TotalOrders, 2) : 0)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Row 2 - Monthly Sales (PM) -->
+<div class="row mb-6">
+    <div class="col-xl-12">
+        <div class="card card-custom gutter-b">
+            <div class="card-header border-0 py-5">
+                <h3 class="card-title font-weight-bolder text-dark">
+                    📅 Monthly Sales (PM)
+                </h3>
+            </div>
+            <div class="card-body">
+                <canvas id="monthlyChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Row 3 - Category Sales -->
+<div class="row mb-6">
+    <div class="col-xl-12">
+        <div class="card card-custom gutter-b">
+            <div class="card-header border-0 py-5">
+                <h3 class="card-title font-weight-bolder text-dark">
+                    🛍️ Category Sales
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="categoryChart" height="150"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Orders</th>
+                                    <th>Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.CategoryNames != null)
+                                {
+                                    var names = ViewBag.CategoryNames as List<string> ?? new List<string>();
+                                    var sales = ViewBag.CategorySales as List<decimal> ?? new List<decimal>();
+                                    var orders = ViewBag.CategoryOrders as List<int> ?? new List<int>();
+                                    for (int i = 0; i < names.Count; i++)
+                                    {
+                                        <tr>
+                                            <td class="font-weight-bold">@names[i]</td>
+                                            <td>@orders[i]</td>
+                                            <td class="text-success font-weight-bold">₹@sales[i]</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Monthly Sales Bar Chart
+    new Chart(document.getElementById('monthlyChart'), {
+    type: 'bar',
+    data: {
+    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.MonthNames as List<string>)),
+    datasets: [{
+    label: 'Sales (₹)',
+    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.MonthSales as List<decimal>)),
+    backgroundColor: ['#1BC5BD', '#6993FF', '#FFA800', '#F64E60', '#0BB783', '#8950FC'],
+    borderRadius: 8,
+    borderWidth: 0
+    }]
+    },
+    options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+    y: {
+    beginAtZero: true,
+    ticks: {
+    callback: function(value) { return '₹' + value.toLocaleString(); }
+    }
+    }
+    }
+    }
+    });
+
+    // Category Donut Chart
+    new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+    labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.CategoryNames as List<string>)),
+    datasets: [{
+    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.CategorySales as List<decimal>)),
+    backgroundColor: ['#1BC5BD','#6993FF','#FFA800','#F64E60','#0BB783','#8950FC'],
+    borderWidth: 2
+    }]
+    },
+    options: {
+    responsive: true,
+    plugins: {
+    legend: { position: 'bottom' }
+    }
+    }
+    });
+</script>

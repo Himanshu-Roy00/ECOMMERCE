@@ -1,0 +1,303 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="~/css/style.css" rel="stylesheet" type="text/css" />
+    <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+          integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>
+            <i class="fa-solid fa-truck"></i> Free delivery on orders above ₹499 &nbsp;|&nbsp;
+            <i class="fa-solid fa-envelope"></i> ecommerce@gmail.com &nbsp;|&nbsp;
+            <i class="fa-solid fa-phone"></i> 1800-123-4567
+        </span>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <nav class="main-navbar">
+        <div class="container">
+            <div class="row align-items-center g-2 flex-nowrap">
+
+                <!-- LOGO -->
+                <div class="col-md-2">
+                    <h3 class="navbar-logo mb-0">Shop<span>zio</span></h3>
+                </div>
+
+                <!-- NAV LINKS -->
+                <div class="col-md-2">
+                    <nav class="d-flex gap-3">
+                        <a asp-controller="Home" asp-action="Index" class="nav-link-custom">Home</a>
+                        <a asp-controller="Home" asp-action="About" class="nav-link-custom">About</a>
+                        <a asp-controller="Home" asp-action="Contact" class="nav-link-custom">Contact</a>
+                    </nav>
+                </div>
+
+                    
+                <!-- SEARCH col thoda chota karo -->
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search products, brands and more...">
+                        <button><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT col badha karo -->
+                <div class="col-md-4 d-flex justify-content-end align-items-center gap-3">
+
+                    <a href="/Cart/Cart" class="cart-icon position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        @if (User.Identity.IsAuthenticated && ViewBag.CartCount > 0)
+                        {
+                            <span class="cart-badge">@ViewBag.CartCount</span>
+                        }
+                    </a>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <span class="nav-user">
+                            <i class="fa-solid fa-user"></i> @User.Identity.Name
+                        </span>
+                        <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline m-0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="nav-btn">Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Auth" asp-action="Login" class="nav-btn">Login</a>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero mt-5">
+        <div class="hero-badge">Support · Help · Feedback</div>
+        <h1>Talk to <span>Us</span></h1>
+        <p>If you have any question, problem, or suggestion — we are always ready to listen.</p>
+    </section>
+
+    <!-- Hours Band -->
+    <div class="hours-band">
+        <div class="hour-item">📞 <strong>Mon-Sat:</strong> 9 AM – 9 PM</div>
+        <div class="hour-item">💬 <strong>Live Chat:</strong> 24/7 Available</div>
+        <div class="hour-item">📧 <strong>Email:</strong> Reply within 2 hrs</div>
+        <div class="hour-item">🚀 <strong>Avg Response:</strong> Under 30 min</div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+        <!-- Left Info -->
+        <div class="contact-info">
+            <span class="section-label">Get In Touch</span>
+            <h2>We Are Here For You</h2>
+            <p>For any order, delivery, or product-related issue, contact us directly. Our team responds within 30 minutes.</p>
+
+            <div class="info-card">
+                <div class="info-icon">📞</div>
+                <div class="info-text">
+                    <strong>Phone / WhatsApp</strong>
+                    <span>+91 98765 43210<br>+91 98765 43211</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📧</div>
+                <div class="info-text">
+                    <strong>Email</strong>
+                    <span>support@shopnest.in<br>returns@shopnest.in</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <strong>Head Office</strong>
+                    <span>42, Hazratganj, Lucknow<br>Uttar Pradesh – 226001</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">⏰</div>
+                <div class="info-text">
+                    <strong>Working Hours</strong>
+                    <span>Monday–Saturday: 9 AM – 9 PM<br>Sunday: 10 AM – 6 PM</span>
+                </div>
+            </div>
+
+            <div class="social-row">
+                <div class="soc-btn" title="Instagram">📸</div>
+                <div class="soc-btn" title="Facebook">👤</div>
+                <div class="soc-btn" title="Twitter/X">🐦</div>
+                <div class="soc-btn" title="YouTube">▶</div>
+                <div class="soc-btn" title="WhatsApp">💬</div>
+            </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="contact-form">
+            <div class="form-header">
+                <h3>Send Message</h3>
+                <p>We will reply within 2 hours</p>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label>Your Name *</label>
+                    <input type="text" placeholder="Example: Rahul Sharma" id="name">
+                </div>
+                <div class="field">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+91 98765 43210" id="phone">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" placeholder="your@email.com" id="email">
+            </div>
+
+            <div class="field">
+                <label>Your Message *</label>
+                <textarea placeholder="Write your problem or question in detail..." id="message"></textarea>
+            </div>
+
+            <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+
+            <div class="success-msg" id="successMsg">
+                ✓ Your message has been received! We will reply within 2 hours.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="faq-inner">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Need a quick answer? Check here</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-q">How to track an order? <span>+</span></div>
+                    <div class="faq-a">After placing your order, you will receive a tracking link via SMS and email. You can also track it in real-time from the "My Orders" section.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-q">What is the return policy? <span>+</span></div>
+                    <div class="faq-a">You can return any product within 30 days. Just fill out the "Return Request" form and we will arrange pickup. Refund will be processed within 5-7 business days.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-q">Payment failed, when will I get the refund? <span>+</span></div>
+                    <div class="faq-a">If payment was deducted but order not confirmed, the amount is automatically refunded to your account within 5-7 business days.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-q">How many days does delivery take? <span>+</span></div>
+                    <div class="faq-a">Standard delivery takes 3-5 days. Express delivery takes 1-2 days (in major cities). Same-day delivery is available in Lucknow, Delhi, Mumbai, and Bangalore.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-main">
+
+            <div class="brand-col">
+                <div class="brand-logo">Shop<span>zio</span></div>
+                <div class="brand-tagline">India's Favourite Store</div>
+                <p class="brand-desc">
+                    Best products, best prices, and the best experience for you. Delivering across
+                    all
+                    28 states of India since 2020.
+                </p>
+
+                <div class="social-grid">
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shopping</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Sale &amp; Offers</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Fashion</a></li>
+                    <li><a href="#">Home &amp; Kitchen</a></li>
+                    <li><a href="#">Beauty &amp; Health</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help Center</h4>
+                <ul>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Return &amp; Refund</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About ShopNest</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press &amp; Media</a></li>
+                    <li><a href="#">Affiliate Program</a></li>
+                    <li><a href="#">Sell With Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+     
+
+        <div class="footer-bottom">
+            <div class="copy">
+                &copy; 2026 <span>Shopzio</span>. All rights reserved. Made with &hearts; in India
+            </div>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Disclaimer</a>
+            </div>
+            <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+                </svg>
+            </div>
+        </div>
+
+    </footer>
+
+ 
+
+</body>
+</html>

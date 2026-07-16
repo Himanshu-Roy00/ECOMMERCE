@@ -1,0 +1,138 @@
+﻿@using E_commerce.Models.Cart
+@{
+    Layout = null;
+    var cartItems = ViewBag.CartItems as List<CartResponse>;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="~/css/cart.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="container py-4">
+        <div class="row">
+
+            <!-- LEFT - Cart Items -->
+            <div class="col-md-8">
+                <div class="cart-box">
+                    <h5 class="mb-3">🛒 My Cart (@(cartItems?.Count ?? 0) Items)</h5>
+                    <hr />
+
+                    @if (cartItems != null && cartItems.Count > 0)
+                    {
+                        @foreach (var item in cartItems)
+                        {
+                            <div class="d-flex align-items-center mb-3 pb-3 border-bottom" id="item_@item.Id">
+                                <img src="@item.Image" class="cart-img me-3" />
+                                <div class="flex-grow-1">
+                                    <div class="product-name">@item.Name</div>
+                                    <div class="product-price mt-1">₹@item.Price</div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <button class="qty-btn" onclick="decreaseQty(@item.Id, @item.products_id, @item.Usermaster_Id, @item.Quantity)">−</button>
+                                        <span class="qty-count" id="qty_@item.Id">@item.Quantity</span>
+                                        <button class="qty-btn" data-stock="@item.Stock" onclick="increaseQty(@item.Id, @item.products_id, @item.Usermaster_Id, @item.Quantity, this.getAttribute('data-stock'))">+</button>
+                                    </div>
+                                </div>
+                                <button class="btn-remove ms-3" onclick="removeItem(@item.Id)">
+                                    <i class="fa fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4">
+                            <i class="fa fa-shopping-cart fa-3x mb-3"></i>
+                            <p>Cart is Empty!</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- RIGHT - Price Summary -->
+            <div class="col-md-4">
+                <div class="summary-box">
+                    <h6 class="text-muted mb-3">PRICE DETAILS</h6>
+                    <hr />
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Price (@(cartItems?.Count ?? 0) items)</span>
+                        <span>₹@(cartItems?.Sum(i => i.Price * i.Quantity) ?? 0)</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Delivery Charges</span>
+                        <span class="text-success">FREE</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="total-price">Total Amount</span>
+                        <span class="total-price">₹@(cartItems?.Sum(i => i.Price * i.Quantity) ?? 0)</span>
+                    </div>
+
+                    @if (cartItems != null && cartItems.Count > 0)
+                    {
+                        var totalAmount = cartItems.Sum(i => i.Price * i.Quantity);
+                        var allNames = string.Join(", ", cartItems.Select(i => i.Name));
+                        var firstProductId = cartItems[0].products_id;
+
+                        <a href="/Order/Address?products_id=@firstProductId&TotalPayment=@totalAmount&ProductName=@Uri.EscapeDataString(allNames)"
+                           class="btn-checkout">Place Order</a>
+                    }
+                    else
+                    {
+                        <a href="#" class="btn-checkout">Place Order</a>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ✅ Quantity Badhao
+        function increaseQty(id, products_id, usermaster_Id, currentQty) {
+        var formData = new FormData();
+        formData.append('Id', id);
+        formData.append('products_id', products_id);
+        formData.append('Usermaster_Id', usermaster_Id);
+        formData.append('Quantity', currentQty + 1);
+        formData.append('IsOrdered', false);
+
+        fetch('/Cart/CartAddUpdate', {
+        method: 'POST',
+        body: formData
+        }).then(() => location.reload()); // ✅ Page reload karo
+        }
+
+        // ✅ Quantity Ghataao
+        function decreaseQty(id, products_id, usermaster_Id, currentQty) {
+        if (currentQty > 1) {
+        var formData = new FormData();
+        formData.append('Id', id);
+        formData.append('products_id', products_id);
+        formData.append('Usermaster_Id', usermaster_Id);
+        formData.append('Quantity', currentQty - 1);
+        formData.append('IsOrdered', false);
+
+        fetch('/Cart/CartAddUpdate', {
+        method: 'POST',
+        body: formData
+        }).then(() => location.reload()); // ✅ Page reload karo
+        } else {
+        removeItem(id);
+        }
+        }
+
+        // ✅ Remove Item
+        function removeItem(id) {
+        fetch('/Cart/DeleteCart?Id=' + id)
+        .then(() => location.reload()); // ✅ Page reload karo
+        }
+    </script>
+</body>
+</html>

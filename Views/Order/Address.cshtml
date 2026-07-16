@@ -1,0 +1,279 @@
+﻿@using E_commerce.Models.Address
+@{
+    ViewData["Title"] = "Delivery Address";
+    Layout = null;
+    var savedAddresses = ViewBag.SavedAddresses as List<AdressRespose>;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery Address</title>
+    <link rel="stylesheet" href="~/css/Order.css" />
+    <style>
+        .address-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.2s;
+            background: #fff;
+        }
+        .address-card:hover { border-color: #fb641b; background: #fff8f5; }
+        .address-card.selected { border: 2px solid #fb641b; background: #fff8f5; }
+        .address-card input[type="radio"] { margin-top: 4px; accent-color: #fb641b; width: 18px; height: 18px; flex-shrink: 0; }
+        .address-info { flex: 1; }
+        .address-name { font-weight: 700; font-size: 15px; color: #212121; }
+        .address-detail { font-size: 13px; color: #555; margin-top: 4px; }
+        .address-phone { font-size: 13px; color: #555; margin-top: 4px; }
+        .saved-section { margin-top: 30px; border-top: 2px dashed #e0e0e0; padding-top: 20px; }
+        .btn-deliver { background: #fb641b; color: white; border: none; padding: 12px 28px; border-radius: 4px; font-weight: 700; cursor: pointer; margin-top: 14px; font-size: 15px; width: 100%; }
+        .btn-deliver:hover { background: #e05510; }
+        .error-msg { color: red; font-size: 12px; margin-top: 4px; display: none; }
+        input.invalid, textarea.invalid { border: 1px solid red !important; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">🛒 ShopNow — Checkout</div>
+
+    <div class="main-layout">
+        <div class="left-side">
+            <div class="white-box">
+
+                <div class="section-title">📦 Delivery Address</div>
+
+                <form id="addressForm" asp-controller="Order" asp-action="AddUpdateAddress" method="post" novalidate>
+                    <input type="hidden" name="Id" value="0" />
+                    <input type="hidden" name="IsActive" value="true" />
+                    <input type="hidden" name="Usermaster_Id" value="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" />
+                    <input type="hidden" name="products_id" value="@ViewBag.ProductId" />
+                    <input type="hidden" name="TotalPayment" value="@ViewBag.TotalPayment" />
+                    <input type="hidden" name="ProductName" value="@ViewBag.ProductName" />
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Naam</label>
+                            <input type="text" id="Name" name="Name" placeholder="Enter your name ........" />
+                            <span class="error-msg" id="err-name">Naam bharna zaroori hai!</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label>Mobile Number</label>
+                            <input type="tel" id="Phone" name="Phone" placeholder="+91 98765 43210" maxlength="13" />
+                            <span class="error-msg" id="err-phone">Sahi 10 digit Mobile Number bharo!</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label>Pura Address</label>
+                            <textarea id="Address" name="Address" placeholder="Ghar no., Mohalla, Landmark..."></textarea>
+                            <span class="error-msg" id="err-address">Address bharna zaroori hai!</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="City" name="City" placeholder="Lucknow" />
+                            <span class="error-msg" id="err-city">City bharo!</span>
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" id="State" name="State" placeholder="Uttar Pradesh" />
+                            <span class="error-msg" id="err-state">State bharo!</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pin Code</label>
+                            <input type="text" id="Pincode" name="Pincode" placeholder="226001" maxlength="6" />
+                            <span class="error-msg" id="err-pincode">6 digit Pin Code bharo!</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label>Landmark</label>
+                            <input type="text" id="Landmark" name="Landmark" placeholder="Near Clock Tower" />
+                            <span class="error-msg" id="err-landmark">Landmark bharo!</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-main">
+                        CONTINUE TO PAYMENT →
+                    </button>
+                </form>
+
+                @if (savedAddresses != null && savedAddresses.Count > 0)
+                {
+                    <div class="saved-section">
+                        <div class="section-title">📍 Ya Saved Address Se Deliver Karo</div>
+
+                        <form asp-controller="Order" asp-action="AddUpdateAddress" method="post">
+                            <input type="hidden" name="Id" value="0" />
+                            <input type="hidden" name="IsActive" value="true" />
+                            <input type="hidden" name="Usermaster_Id" value="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" />
+                            <input type="hidden" name="products_id" value="@ViewBag.ProductId" />
+                            <input type="hidden" name="TotalPayment" value="@ViewBag.TotalPayment" />
+                            <input type="hidden" name="ProductName" value="@ViewBag.ProductName" />
+                            <input type="hidden" name="City" id="selectedCity" value="" />
+                            <input type="hidden" name="State" id="selectedState" value="" />
+                            <input type="hidden" name="Pincode" id="selectedPincode" value="" />
+                            <input type="hidden" name="Address" id="selectedAddress" value="" />
+                            <input type="hidden" name="Phone" id="selectedPhone" value="" />
+                            <input type="hidden" name="Name" id="selectedName" value="" />
+
+                           @foreach (var addr in savedAddresses.Where(a => !string.IsNullOrEmpty(a.Address) && !string.IsNullOrEmpty(a.City)).TakeLast(2))
+                            {
+                                <div class="address-card" id="addr_@addr.Id"
+                                     onclick="selectAddress('@addr.Id', '@addr.City', '@addr.State', '@addr.Pincode', '@addr.Address', '@addr.Phone', '@addr.Name')">
+                                    <input type="radio" name="selectedAddressId" value="@addr.Id" />
+                                    <div class="address-info">
+                                        <div class="address-name">@addr.City, @addr.State</div>
+                                        <div class="address-detail">📍 @addr.Address, @addr.Landmark, @addr.Pincode</div>
+                                        <div class="address-phone">📞 @addr.Phone</div>
+                                    </div>
+                                </div>
+                            }
+
+                            <button type="submit" class="btn-deliver">
+                                ✅ Is Address Se Deliver Karo
+                            </button>
+                        </form>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+            
+
+        <div class="right-side">
+            <div class="white-box">
+                <div class="section-title">🧾 Order Summary</div>
+                <div class="summary-item">
+                    <span>@ViewBag.ProductName</span>
+                    <span>₹@ViewBag.TotalPayment</span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery</span>
+                    <span style="color:green">FREE</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Amount</span>
+                    <span>₹@ViewBag.TotalPayment</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function selectAddress(id, city, state, pincode, address, phone, name) {
+            document.querySelectorAll('.address-card').forEach(el => el.classList.remove('selected'));
+            document.getElementById('addr_' + id).classList.add('selected');
+            document.querySelector(`input[value="${id}"]`).checked = true;
+            document.getElementById('selectedCity').value    = city;
+            document.getElementById('selectedState').value   = state;
+            document.getElementById('selectedPincode').value = pincode;
+            document.getElementById('selectedAddress').value = address;
+            document.getElementById('selectedPhone').value   = phone;
+            document.getElementById('selectedName').value    = name;
+        }
+
+        // ✅ Form Validation
+        document.getElementById('addressForm').addEventListener('submit', function(e) {
+            var isValid = true;
+
+            // Naam
+            var name = document.getElementById('Name').value.trim();
+            if (!name) {
+                document.getElementById('err-name').style.display = 'block';
+                document.getElementById('Name').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-name').style.display = 'none';
+                document.getElementById('Name').classList.remove('invalid');
+            }
+
+            // Phone
+            var phone = document.getElementById('Phone').value.trim();
+            if (!phone || phone.replace(/[^0-9]/g, '').length < 10) {
+                document.getElementById('err-phone').style.display = 'block';
+                document.getElementById('Phone').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-phone').style.display = 'none';
+                document.getElementById('Phone').classList.remove('invalid');
+            }
+
+            // Address
+            var address = document.getElementById('Address').value.trim();
+            if (!address) {
+                document.getElementById('err-address').style.display = 'block';
+                document.getElementById('Address').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-address').style.display = 'none';
+                document.getElementById('Address').classList.remove('invalid');
+            }
+
+            // City
+            var city = document.getElementById('City').value.trim();
+            if (!city) {
+                document.getElementById('err-city').style.display = 'block';
+                document.getElementById('City').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-city').style.display = 'none';
+                document.getElementById('City').classList.remove('invalid');
+            }
+
+            // State
+            var state = document.getElementById('State').value.trim();
+            if (!state) {
+                document.getElementById('err-state').style.display = 'block';
+                document.getElementById('State').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-state').style.display = 'none';
+                document.getElementById('State').classList.remove('invalid');
+            }
+
+            // Pincode
+            var pincode = document.getElementById('Pincode').value.trim();
+            if (!pincode || pincode.length !== 6 || isNaN(pincode)) {
+                document.getElementById('err-pincode').style.display = 'block';
+                document.getElementById('Pincode').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-pincode').style.display = 'none';
+                document.getElementById('Pincode').classList.remove('invalid');
+            }
+
+            // Landmark
+            var landmark = document.getElementById('Landmark').value.trim();
+            if (!landmark) {
+                document.getElementById('err-landmark').style.display = 'block';
+                document.getElementById('Landmark').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('err-landmark').style.display = 'none';
+                document.getElementById('Landmark').classList.remove('invalid');
+            }
+
+            // Agar koi bhi field empty hai toh submit mat karo
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>

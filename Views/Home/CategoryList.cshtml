@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Categories";
+     Layout = null;
+}
+
+<style>
+    .cat-hero { background: linear-gradient(135deg, #1a56db, #2874f0); padding: 28px 40px; color: white; text-align: center; }
+    .cat-hero h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
+    .cat-hero p { font-size: 13px; opacity: 0.88; }
+    .cat-wrap { padding: 20px; background: #f1f3f6; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .cat-card { background: white; border-radius: 4px; padding: 28px 16px; text-align: center; border: 0.5px solid #e8e8e8; cursor: pointer; transition: all 0.2s; }
+    .cat-card:hover { border-color: #2874f0; transform: translateY(-3px); box-shadow: 0 4px 16px rgba(40,116,240,0.13); }
+    .cat-icon { font-size: 40px; margin-bottom: 12px; }
+    .cat-name { font-size: 14px; font-weight: 500; color: #212121; margin-bottom: 4px; }
+    .cat-count { font-size: 12px; color: #878787; }
+    .cat-badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 500; margin-top: 8px; background: #e8f5e9; color: #2e7d32; }
+</style>
+
+<div class="cat-hero">
+    <h1>All Categories</h1>
+    <p>Apni pasand ki category chunein aur best products explore karein!</p>
+</div>
+
+<div class="cat-wrap">
+    <div class="cat-grid">
+        <div class="cat-card">
+            <div class="cat-icon">📱</div>
+            <div class="cat-name">Electronics</div>
+            <div class="cat-count">Mobile, Laptop, TV & more</div>
+            <span class="cat-badge">Upto 60% off</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">⚽</div>
+            <div class="cat-name">Sports</div>
+            <div class="cat-count">Cricket, Football, Badminton</div>
+            <span class="cat-badge">Top Brands</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">👗</div>
+            <div class="cat-name">Fashion</div>
+            <div class="cat-count">Clothes, Shoes, Accessories</div>
+            <span class="cat-badge">New Arrivals</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">🏠</div>
+            <div class="cat-name">Home & Kitchen</div>
+            <div class="cat-count">Furniture, Cookware & more</div>
+            <span class="cat-badge">Best Deals</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">🛍️</div>
+            <div class="cat-name">Grocery</div>
+            <div class="cat-count">Daily essentials & food</div>
+            <span class="cat-badge">Fresh Stock</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">💄</div>
+            <div class="cat-name">Beauty</div>
+            <div class="cat-count">Skincare, Haircare & more</div>
+            <span class="cat-badge">Trending</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">📚</div>
+            <div class="cat-name">Books</div>
+            <div class="cat-count">Academic, Fiction & more</div>
+            <span class="cat-badge">Best Sellers</span>
+        </div>
+        <div class="cat-card">
+            <div class="cat-icon">🧸</div>
+            <div class="cat-name">Toys & Games</div>
+            <div class="cat-count">Kids toys, Board games</div>
+            <span class="cat-badge">Fun Zone</span>
+        </div>
+    </div>
+</div>

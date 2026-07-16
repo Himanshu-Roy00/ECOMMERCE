@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Order Success";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Success</title>
+    <link rel="stylesheet" href="~/css/Order.css" />
+</head>
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="top-bar">
+        🛒 ShopNow — Order Confirmed
+    </div>
+
+    <!-- ===== SUCCESS WRAP ===== -->
+    <div class="success-wrap">
+
+        <!-- Success Icon -->
+        <div class="success-icon">✅</div>
+
+        <!-- Heading -->
+        <h2> Your Order Successfully !</h2>
+        <p>Aapka order confirm ho gaya hai.<br />Jald hi aapke paas pahunch jaayega!</p>
+
+        <!-- ===== ORDER DETAIL BOX ===== -->
+        <div class="order-detail-box">
+
+            <!-- ✅ Product Name dynamic -->
+            <div class="order-detail-row">
+                <span>Product</span>
+                <span>@ViewBag.ProductName</span>
+            </div>
+
+            <!-- ✅ Amount dynamic -->
+            <div class="order-detail-row">
+                <span>Amount</span>
+                <span>₹@ViewBag.TotalPayment</span>
+            </div>
+
+            <!-- ✅ Payment Mode dynamic -->
+            <div class="order-detail-row">
+                <span>Payment Mode</span>
+                <span>@ViewBag.PaymentMode</span>
+            </div>
+
+            <!-- ✅ Address dynamic -->
+            <div class="order-detail-row">
+                <span>Delivery Address</span>
+                <span>@ViewBag.Address</span>
+            </div>
+
+            <!-- Status -->
+            <div class="order-detail-row">
+                <span>Status</span>
+                <span style="color:green">✅ Confirmed</span>
+            </div>
+
+        </div>
+
+        <!-- Button -->
+        <a href="/" class="btn-home">
+            🏠 Back To Home !
+        </a>
+
+    </div>
+
+</body>
+</html>
